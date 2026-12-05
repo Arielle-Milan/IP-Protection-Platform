@@ -95,45 +95,45 @@ ip-protection-platform/
 ### Backend Setup
 cd backend
 
-# Create and activate virtual environment
+Create and activate virtual environment
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 
-# Install dependencies
+Install dependencies
 pip install --upgrade pip
 pip install -r requirements.txt
 
-# Create .env file
+Create .env file
 @'
 SECRET_KEY=django-insecure-dev-key-12345
 DEBUG=True
 ALLOWED_HOSTS=localhost,127.0.0.1
 '@ | Out-File -Encoding utf8 .env
 
-# Run migrations
+Run migrations
 python manage.py makemigrations accounts
 python manage.py makemigrations works
 python manage.py migrate
 
-# Create superuser (for admin panel)
+Create superuser (for admin panel)
 python manage.py createsuperuser
 
-# Start backend server
+Start backend server
 python manage.py runserver
-# → http://localhost:8000
+→ http://localhost:8000
 
 --- 
 
-# Frontend Setup
+### Frontend Setup
 Done in a new terminal
 cd frontend
 
-# Install dependencies
+Install dependencies
 npm install
 
-# Create .env file
+Create .env file
 "VITE_API_URL=http://localhost:8000/api" | Out-File -Encoding utf8 .env
 
-# Start frontend server
+Start frontend server
 npm run dev
-# → http://localhost:5173
+→ http://localhost:5173
